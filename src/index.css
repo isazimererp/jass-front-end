@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/* --- Tailwind base --- */
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply font-sans antialiased; }     /* Inter (ok) */
+  /* Títulos com Kdam via CSS direto (evita erro do @apply) */
+  h1, h2, h3 { font-family: var(--font-display); }
+  /* qualquer elemento que usar .border / .border-* sem cor específica */
+  *, ::before, ::after {
+    --tw-border-opacity: 1;
+    border-color: rgb(229 231 235 / 0.60); /* ~gray-200 com 60% */
+  }
+
+  /* linhas <hr> e divisórias */
+  hr {
+    border-color: rgb(229 231 235 / 0.80);
+  }
+}
+
+/* --- Utility opcional p/ usar className="font-display" --- */
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+}
+
+/* --- Fallback puro (mesmo sem Tailwind) --- */
+:root{
+  --font-display: "Kdam Thmor Pro", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+html, body { font-family: var(--font-sans); }
+h1, h2, h3, .title, .logo { font-family: var(--font-display); }
+.subtitle { font-family: var(--font-sans); font-weight: 600; }
+
+/* (restante do seu CSS padrão do Vite) */
+:root {
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+a { font-weight: 500; color: #646cff; text-decoration: inherit; }
+a:hover { color: #535bf2; }
+h1 { font-size: 3.2rem; line-height: 1.1; }
+/* Botões padrão claros */
+button {
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;          /* cinza claro */
+  padding: 0.6em 1.2em;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  background-color: #ffffff;           /* <- claro */                    /* texto escuro */
+  box-shadow: 0 1px 2px rgba(16,24,40,.04);
+  cursor: pointer;
+  transition: background-color .2s, border-color .2s, box-shadow .2s;
+}
+button:hover { 
+  background-color: #f9fafb; 
+  border-color: #d1d5db; 
+}
+button:active { background-color: #f3f4f6; }
+button:disabled { opacity: .6; cursor: not-allowed; }
+
+button:focus,
+button:focus-visible { outline: none; }
+@media (prefers-color-scheme: light) {
+  :root { color: #213547; background-color: #ffffff; }
+  a:hover { color: #747bff; }
+  button { background-color: #f9f9f9; }
+}
